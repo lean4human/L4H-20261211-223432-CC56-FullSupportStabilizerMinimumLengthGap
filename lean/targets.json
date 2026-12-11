@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223432-CC56-FullSupportStabilizerMinimumLengthGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 4$, let $m_{\\mathrm{iso}}(k)$ be the least positive length $n$ of a pair of full-support self-orthogonal additive codes of stabilizer dimension $k$ admitting a weight-preserving additive bijection that extends to no monomial transformation. Let $m_{\\mathrm{pair}}(k)$ be the least positive length $n$ of a pair of such codes that admit a weight-preserving additive bijection and for which no monomial transformation carries one code onto the other.\n\nDoes $m_{\\mathrm{iso}}(k)<m_{\\mathrm{pair}}(k)$ hold for every $k\\ge 4$?",
+          "title": "Does the minimum-length gap persist for full-support qubit stabilizer codes?",
+          "value": "The question asks whether a nonextendable isometry occurs at a strictly smaller length than any monomially inequivalent weight-isometric pair, at every higher stabilizer dimension."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 4$，在所有容许不可扩张等距映射的码长中取最小正码长 $m_{\\mathrm{iso}}(k)$。这里要求存在一对稳定子维数均为 $k$ 的全支撑自正交加性码，以及两码之间一个无法扩张为单项变换的保汉明重量加性双射。\n\n再取最小正码长 $m_{\\mathrm{pair}}(k)$，要求存在一对同类码，两码之间有保汉明重量的加性双射，且任何单项变换都不能将一个码整体映到另一个码。\n\n是否对每个 $k\\ge 4$ 都有 $m_{\\mathrm{iso}}(k)<m_{\\mathrm{pair}}(k)$？",
+          "title": "全支撑量子比特稳定子码的两种最小长度是否始终有差距？",
+          "value": "这道题检验在每个更高的稳定子维数下，不可扩张等距映射是否比所有非单项等价的保重量等距码对更早出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ali Assem Mahmoud"
+        ],
+        "locator": "Page twelve, Section Six dot Two, item four, the question of whether the gap persists",
+        "path": "README.md",
+        "prior_credit": "Ali Assem Mahmoud posed the question and established the two minima at stabilizer dimension three in the same paper.",
+        "revision": "aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
+        "sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636"
+      },
+      "state": "preparing",
+      "target_digest": "f60dfe0fbfabbff9b12b0d39f328ca380afc86110bbfc5b78ac72aaf3d3f9592"
+    }
+  }
 }
