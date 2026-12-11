@@ -24,6 +24,30 @@
           "value": "这道题检验在每个更高的稳定子维数下，不可扩张等距映射是否比所有非单项等价的保重量等距码对更早出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The proposition includes dimension four. The paper establishes the two minima at dimension three and rules out full-support counterexamples at dimensions up to two. The two minima may a priori coincide at a dimension under review.",
+        "correspondence": {
+          "conclusion": "The least length admitting a nonextendable isometry is strictly less than the least length admitting a monomially inequivalent weight-isometric pair.",
+          "correspondence": "Each witness predicate is existential in the two codes and bijection. The first negates extension of that bijection and the second negates equality of the code image with the target for any monomial map. Each leastness condition asserts attainment and minimality.",
+          "definitions": "Section Two dot One fixes the additive qubit labels, self-orthogonality and Hamming weight. Section Five defines full support and stabilizer dimension. Definitions Two dot One and Two dot Three fix the monomial action and pointwise extension.",
+          "hypotheses": "At each fixed dimension and positive length, require two additive codes, each with full support and trace-symplectic self-orthogonality, and a weight-preserving additive bijection.",
+          "reviewer": "site-review-lrHA4M_B5J0AccioX3CgmmRyC_2Yj1HTTzDjMyskZM8",
+          "scope": "The frozen proposition takes the affirmative direction of the independently stated persistence question in item four. The numerical determination of both minima is the preceding question in the same item.",
+          "source_statement": "Page twelve, Section Six dot Two, item four, asks whether the gap between the two minima persists at stabilizer dimensions of at least four."
+        },
+        "dependencies": "The frozen target uses Mathlib for additive subgroups, additive equivalences, finite sums, set images and leastness. The correspondence uses the paper’s qubit identification of symplectic and additive automorphisms and Sections Two and Five.",
+        "domains": "Dimensions and lengths are natural numbers. The outer dimension bound is four and each length set explicitly requires positivity. For qubits the trace-symplectic form reduces to the binary symplectic form.",
+        "evidence": {
+          "audit_sha256": "2809f086fbff4b2eba79953d97dc4c4cd730288fb636367e372d4b497add2e81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45f55c71443f829dd75a89dfaf03fc799c66faed62c39523947f9e67af1d854b"
+        },
+        "nonvacuity": "The dimension-three pair in Theorem Five dot Three, part two, has no stabilizer words of weight one on either side. At each higher dimension add the same number of one-coordinate isotropic lines to both codes and extend the isometry by identities. The coordinates supporting weight-one words are exactly the new coordinates. A monomial equivalence would carry that set onto itself between the codes and would restrict to a monomial equivalence on the original pair. The padded pair therefore witnesses both length predicates, and well-ordering gives their two attained minima.",
+        "preparer": "site-publication-aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
+        "reviewer": "site-review-lrHA4M_B5J0AccioX3CgmmRyC_2Yj1HTTzDjMyskZM8",
+        "source_sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636",
+        "target_digest": "f60dfe0fbfabbff9b12b0d39f328ca380afc86110bbfc5b78ac72aaf3d3f9592"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
         "sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f60dfe0fbfabbff9b12b0d39f328ca380afc86110bbfc5b78ac72aaf3d3f9592"
     }
   }
