@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The setting is qubits. Write $A=\\mathbb F_2^2$. Each code $C\\le A^n$ is an additive subgroup, equivalently a binary linear subspace.",
+      "id": "qubit-additive-codes",
+      "lean_fragment": "  let Label := ZMod 2 × ZMod 2\n  let eligible (k n : ℕ) (C : AddSubgroup (Fin n → Label)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stabilizer dimension is $\\dim_{\\mathbb F_2} C=k$, equivalently $|C|=2^k$.",
+      "id": "stabilizer-dimension",
+      "lean_fragment": "  let eligible (k n : ℕ) (C : AddSubgroup (Fin n → Label)) : Prop :=\n    Nat.card C = 2 ^ k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u_i=(a_i,b_i)$ and $v_i=(a_i',b_i')$, self-orthogonality means that $\\sum_{i=1}^n(a_i b_i'-a_i' b_i)=0$ in $\\mathbb F_2$ for all $u,v\\in C$.",
+      "id": "trace-symplectic-self-orthogonality",
+      "lean_fragment": "    (∀ u v : C,\n      (Finset.univ : Finset (Fin n)).sum (fun i =>\n        ((u : Fin n → Label) i).1 * ((v : Fin n → Label) i).2 -\n        ((v : Fin n → Label) i).1 * ((u : Fin n → Label) i).2) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full support means that for every coordinate $i$ there exists $u\\in C$ with $u_i\\ne 0$. Both conditions apply to each code in the pair.",
+      "id": "full-support",
+      "lean_fragment": "    (∀ i : Fin n, ∃ u : C, (u : Fin n → Label) i ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hamming weight $\\operatorname{wt}(u)$ is the number of nonzero coordinates of $u$. A weight-preserving additive bijection $f:C\\to D$ satisfies $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$.",
+      "id": "hamming-isometry",
+      "lean_fragment": "  let weight (n : ℕ) (u : Fin n → Label) : ℕ :=\n    ((Finset.univ : Finset (Fin n)).filter (fun i => u i ≠ 0)).card\n  let preservesWeight (n : ℕ) (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D) : Prop :=\n    ∀ u : C, weight n (f u : Fin n → Label) = weight n (u : Fin n → Label)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monomial transformation has coordinates $M(u)_i=\\tau_i(u_{\\pi^{-1}(i)})$, where $\\pi\\in S_n$ and each $\\tau_i$ belongs to $\\operatorname{Sp}(2,2)$, the full additive automorphism group of $A$.",
+      "id": "monomial-action",
+      "lean_fragment": "  let monomial (n : ℕ) (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label))\n      (u : Fin n → Label) : Fin n → Label :=\n    fun i => τ i (u (π.symm i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 4$, let $m_{\\mathrm{iso}}(k)$ be the least positive length $n$ of a pair of full-support self-orthogonal additive codes of stabilizer dimension $k$ admitting a weight-preserving additive bijection that extends to no monomial transformation.",
+      "id": "nonextendable-isometry",
+      "lean_fragment": "  let isometryCounterexample (k n : ℕ) : Prop :=\n    ∃ (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D),\n      eligible k n C ∧ eligible k n D ∧ preservesWeight n C D f ∧\n        ¬ (∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n          ∀ u : C, monomial n π τ (u : Fin n → Label) = (f u : Fin n → Label))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m_{\\mathrm{pair}}(k)$ be the least positive length $n$ of a pair of such codes that admit a weight-preserving additive bijection and for which no monomial transformation carries one code onto the other.",
+      "id": "monomially-inequivalent-pair",
+      "lean_fragment": "  let inequivalentPair (k n : ℕ) : Prop :=\n    ∃ (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D),\n      eligible k n C ∧ eligible k n D ∧ preservesWeight n C D f ∧\n        ¬ (∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n          Set.image (monomial n π τ) (C : Set (Fin n → Label)) = (D : Set (Fin n → Label)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each minimum is taken over all positive lengths.",
+      "id": "least-positive-lengths",
+      "lean_fragment": "    ∃ a b : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ isometryCounterexample k n} a ∧\n      IsLeast {n : ℕ | 0 < n ∧ inequivalentPair k n} b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $m_{\\mathrm{iso}}(k)<m_{\\mathrm{pair}}(k)$ hold for every $k\\ge 4$?",
+      "id": "strict-gap-at-every-dimension",
+      "lean_fragment": "  ∀ k : ℕ, 4 ≤ k →\n    ∃ a b : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ isometryCounterexample k n} a ∧\n      IsLeast {n : ℕ | 0 < n ∧ inequivalentPair k n} b ∧\n      a < b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the qubit alphabet and asks whether the first length is strictly smaller than the second at each stabilizer dimension of at least four. Each length is the minimum over all positive lengths for its own witness condition.",
+      "credit": "Ali Assem Mahmoud posed the persistence question in item four of the Open Problems section. In the same paper he established both minima at stabilizer dimension three.",
+      "motivation": "Full support requires every coordinate to appear in some stabilizer word. The first length with a nonextendable Hamming isometry can differ from the first length with monomially inequivalent isometric codes.",
+      "statement": "For each integer $k\\ge 4$, let $m_{\\mathrm{iso}}(k)$ be the least positive length $n$ of a pair of full-support self-orthogonal additive codes of stabilizer dimension $k$ admitting a weight-preserving additive bijection that extends to no monomial transformation. Let $m_{\\mathrm{pair}}(k)$ be the least positive length $n$ of a pair of such codes that admit a weight-preserving additive bijection and for which no monomial transformation carries one code onto the other.\n\nDoes $m_{\\mathrm{iso}}(k)<m_{\\mathrm{pair}}(k)$ hold for every $k\\ge 4$?",
+      "title": "Does the minimum-length gap persist for full-support qubit stabilizer codes?"
+    },
+    "zh": {
+      "contribution": "题目固定量子比特字母表，询问在每个至少为四的稳定子维数下，第一种最小码长是否严格小于第二种。两个最小码长分别在各自满足见证条件的正码长中取。",
+      "credit": "Ali Assem Mahmoud 在论文开放问题一节第四项提出差距是否持续的问题，并在同篇论文中确定了稳定子维数为三时的两个最小码长。",
+      "motivation": "全支撑要求每个坐标都在某个稳定子码字上非零。不可扩张的汉明等距映射与单项不等价的保重量等距码对，可能首次出现在不同码长。",
+      "statement": "对每个整数 $k\\ge 4$，在所有容许不可扩张等距映射的码长中取最小正码长 $m_{\\mathrm{iso}}(k)$。这里要求存在一对稳定子维数均为 $k$ 的全支撑自正交加性码，以及两码之间一个无法扩张为单项变换的保汉明重量加性双射。\n\n再取最小正码长 $m_{\\mathrm{pair}}(k)$，要求存在一对同类码，两码之间有保汉明重量的加性双射，且任何单项变换都不能将一个码整体映到另一个码。\n\n是否对每个 $k\\ge 4$ 都有 $m_{\\mathrm{iso}}(k)<m_{\\mathrm{pair}}(k)$？",
+      "title": "全支撑量子比特稳定子码的两种最小长度是否始终有差距？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223432-CC56-FullSupportStabilizerMinimumLengthGap",
+  "review_scope": {
+    "boundary_cases": "The proposition includes dimension four. The paper establishes the two minima at dimension three and rules out full-support counterexamples at dimensions up to two. The two minima may a priori coincide at a dimension under review.",
+    "correspondence": {
+      "conclusion": "The least length admitting a nonextendable isometry is strictly less than the least length admitting a monomially inequivalent weight-isometric pair.",
+      "correspondence": "Each witness predicate is existential in the two codes and bijection. The first negates extension of that bijection and the second negates equality of the code image with the target for any monomial map. Each leastness condition asserts attainment and minimality.",
+      "definitions": "Section Two dot One fixes the additive qubit labels, self-orthogonality and Hamming weight. Section Five defines full support and stabilizer dimension. Definitions Two dot One and Two dot Three fix the monomial action and pointwise extension.",
+      "hypotheses": "At each fixed dimension and positive length, require two additive codes, each with full support and trace-symplectic self-orthogonality, and a weight-preserving additive bijection.",
+      "reviewer": "site-review-lrHA4M_B5J0AccioX3CgmmRyC_2Yj1HTTzDjMyskZM8",
+      "scope": "The frozen proposition takes the affirmative direction of the independently stated persistence question in item four. The numerical determination of both minima is the preceding question in the same item.",
+      "source_statement": "Page twelve, Section Six dot Two, item four, asks whether the gap between the two minima persists at stabilizer dimensions of at least four."
+    },
+    "dependencies": "The frozen target uses Mathlib for additive subgroups, additive equivalences, finite sums, set images and leastness. The correspondence uses the paper’s qubit identification of symplectic and additive automorphisms and Sections Two and Five.",
+    "domains": "Dimensions and lengths are natural numbers. The outer dimension bound is four and each length set explicitly requires positivity. For qubits the trace-symplectic form reduces to the binary symplectic form.",
+    "nonvacuity": "The dimension-three pair in Theorem Five dot Three, part two, has no stabilizer words of weight one on either side. At each higher dimension add the same number of one-coordinate isotropic lines to both codes and extend the isometry by identities. The coordinates supporting weight-one words are exactly the new coordinates. A monomial equivalence would carry that set onto itself between the codes and would restrict to a monomial equivalence on the original pair. The padded pair therefore witnesses both length predicates, and well-ordering gives their two attained minima.",
+    "preparer": "site-publication-aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
+    "reviewer": "site-review-lrHA4M_B5J0AccioX3CgmmRyC_2Yj1HTTzDjMyskZM8",
+    "source_sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636",
+    "target_digest": "f60dfe0fbfabbff9b12b0d39f328ca380afc86110bbfc5b78ac72aaf3d3f9592"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "Page twelve, Section Six dot Two, item four, the question of whether the gap persists",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the question and established the two minima at stabilizer dimension three in the same paper.",
+    "revision": "aa736e14e7c4560b64533dcaa4ed3cfaed52152c",
+    "sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636"
+  },
+  "source_digest": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636",
+  "sources": {
+    "README.md": {
+      "sha256": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Label := ZMod 2 × ZMod 2\n  let eligible (k n : ℕ) (C : AddSubgroup (Fin n → Label)) : Prop :=\n    Nat.card C = 2 ^ k ∧\n    (∀ i : Fin n, ∃ u : C, (u : Fin n → Label) i ≠ 0) ∧\n    (∀ u v : C,\n      (Finset.univ : Finset (Fin n)).sum (fun i =>\n        ((u : Fin n → Label) i).1 * ((v : Fin n → Label) i).2 -\n        ((v : Fin n → Label) i).1 * ((u : Fin n → Label) i).2) = 0)\n  let weight (n : ℕ) (u : Fin n → Label) : ℕ :=\n    ((Finset.univ : Finset (Fin n)).filter (fun i => u i ≠ 0)).card\n  let preservesWeight (n : ℕ) (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D) : Prop :=\n    ∀ u : C, weight n (f u : Fin n → Label) = weight n (u : Fin n → Label)\n  let monomial (n : ℕ) (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label))\n      (u : Fin n → Label) : Fin n → Label :=\n    fun i => τ i (u (π.symm i))\n  let isometryCounterexample (k n : ℕ) : Prop :=\n    ∃ (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D),\n      eligible k n C ∧ eligible k n D ∧ preservesWeight n C D f ∧\n        ¬ (∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n          ∀ u : C, monomial n π τ (u : Fin n → Label) = (f u : Fin n → Label))\n  let inequivalentPair (k n : ℕ) : Prop :=\n    ∃ (C D : AddSubgroup (Fin n → Label)) (f : C ≃+ D),\n      eligible k n C ∧ eligible k n D ∧ preservesWeight n C D f ∧\n        ¬ (∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n          Set.image (monomial n π τ) (C : Set (Fin n → Label)) = (D : Set (Fin n → Label)))\n  ∀ k : ℕ, 4 ≤ k →\n    ∃ a b : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ isometryCounterexample k n} a ∧\n      IsLeast {n : ℕ | 0 < n ∧ inequivalentPair k n} b ∧\n      a < b\n",
+    "state": "preparing",
+    "target_digest": "f60dfe0fbfabbff9b12b0d39f328ca380afc86110bbfc5b78ac72aaf3d3f9592"
+  },
+  "target_id": "proposition"
+}

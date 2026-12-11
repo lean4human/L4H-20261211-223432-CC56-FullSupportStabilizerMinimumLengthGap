@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths are filtered for positivity in the outer sets and the label has four elements at every length.",
+      "clause": "qubit-additive-codes",
+      "conclusion": "Both witness predicates use additive codes over the qubit alphabet specified in the manuscript.",
+      "definitions": "The label is a pair of residues modulo two and words are functions on the finite set of coordinates.",
+      "dependencies": "The alphabet and additive-subgroup representation use Mathlib and the conventions of Section Two dot One.",
+      "hypotheses": "Closure under addition gives binary linearity because the only scalars are zero and one.",
+      "nonvacuity": "The rank-three pair in Theorem Five dot Three supplies full-support codes in this domain.",
+      "quantifiers": "For any fixed length, both codes are additive subgroups of the same space of coordinate words.",
+      "scope_and_credit": "Mahmoud sets the alphabet for the full-support discussion in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes dimension four and uses the binary dimension of the additive code, distinct from the number of encoded logical qubits.",
+      "clause": "stabilizer-dimension",
+      "conclusion": "The cardinality equality imposes Mahmoud’s stabilizer dimension on each code separately.",
+      "definitions": "A finite binary linear space of dimension k has two to the power k elements, which is the cardinality computed by Nat.card.",
+      "dependencies": "Binary linearity and finite cardinality give the equivalence of the dimension and size conditions.",
+      "hypotheses": "Both code subtypes are finite because they sit in the finite product of the qubit alphabet.",
+      "nonvacuity": "The rank-three witness from the paper can be padded with one binary dimension per new coordinate.",
+      "quantifiers": "The outer bound applies to each stabilizer dimension, and each witness requires both codes to have that same dimension.",
+      "scope_and_credit": "Section Five of Mahmoud’s paper specifies the stabilizer dimension used in item four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-orthogonality permits totally isotropic code subspaces of any allowable size, including the self-dual boundary.",
+      "clause": "trace-symplectic-self-orthogonality",
+      "conclusion": "The equation is the self-orthogonality condition for the trace-symplectic pairing of the paper.",
+      "definitions": "The summand is the two-by-two determinant of the coordinate labels, summed in the two-element field.",
+      "dependencies": "The finite sum and coordinate arithmetic implement the pairing of Section Two dot One.",
+      "hypotheses": "The trace to the prime field is the identity for qubits. The condition is imposed on both codes.",
+      "nonvacuity": "Orthogonal direct sums of the rank-three witness and one-coordinate isotropic lines preserve this constraint.",
+      "quantifiers": "Every pair of codewords inside each eligible code must satisfy the pairing equation.",
+      "scope_and_credit": "The symplectic pairing and its qubit specialization follow Mahmoud’s Section Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive length is imposed at the minimum sets, and the codeword witnessing support may vary with the coordinate.",
+      "clause": "full-support",
+      "conclusion": "The witnesses are precisely on the full-support side of the distinction made in Section Five.",
+      "definitions": "The existential test at every coordinate expresses absence of a coordinate that is zero throughout the code.",
+      "dependencies": "Only coordinate evaluation, the zero label, and the code subtype enter the support test.",
+      "hypotheses": "Eligibility of both codes is included in each witness condition, so full support is required on both sides.",
+      "nonvacuity": "Each new coordinate in the padded pair has a nonzero word in its one-dimensional summand.",
+      "quantifiers": "For each coordinate of each code, there must exist a codeword in that code that is nonzero there.",
+      "scope_and_credit": "Mahmoud defines full support in the opening paragraph of Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is allowed as a source word and an additive equivalence sends it to zero, with weight zero on both sides.",
+      "clause": "hamming-isometry",
+      "conclusion": "The equality of weights on each source word is precisely the required additive Hamming isometry.",
+      "definitions": "Weight counts the coordinates with nonzero labels. Additive equivalence supplies a bijective additive map.",
+      "dependencies": "This is Definition Two dot Three with the Hamming weight from Section Two dot One.",
+      "hypotheses": "The bijection runs from the first eligible code to the second eligible code of the same length and dimension.",
+      "nonvacuity": "The published rank-three pair admits such a bijection and the same summand map on each added coordinate preserves weights.",
+      "quantifiers": "Each witness chooses an additive bijection between the two codes and checks every source codeword.",
+      "scope_and_credit": "Weight preservation here follows Mahmoud’s definition of a stabilizer-code isometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single coordinate the permutation is trivial and local label automorphisms still act.",
+      "clause": "monomial-action",
+      "conclusion": "The act of taking a permuted coordinate followed by its local map agrees with the formula in Definition Two dot One.",
+      "definitions": "The input coordinate is the inverse permutation of the output coordinate before the chosen automorphism is applied.",
+      "dependencies": "The qubit group identity from the parenthetical in Definition Two dot One justifies using additive equivalences.",
+      "hypotheses": "For qubits the binary general linear group equals the symplectic group because every invertible matrix has determinant one.",
+      "nonvacuity": "The family of candidate transformations is nonempty since all choices may be identities.",
+      "quantifiers": "The action ranges over every coordinate permutation and an independently chosen additive label automorphism at each output coordinate.",
+      "scope_and_credit": "The notion of a monomial transformation is credited to the formulation in Mahmoud’s Definition Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A monomial equivalence of the codes can coexist with failure to extend the selected isometry, as at dimension three and length four.",
+      "clause": "nonextendable-isometry",
+      "conclusion": "The existential extension is negated under the chosen bijection, expressing failure of extension for that bijection.",
+      "definitions": "An extension is a monomial map whose values on every source codeword agree with the chosen bijection.",
+      "dependencies": "The pointwise comparison uses the monomial action above and the code-map direction given in Definition Two dot Three.",
+      "hypotheses": "The same full-support, self-orthogonality, dimension and weight conditions apply throughout this witness predicate.",
+      "nonvacuity": "A monomial extension of a bijective code map would carry the source code onto the target code, so the inequivalent-pair witnesses also witness this predicate.",
+      "quantifiers": "At a fixed dimension and length the predicate selects two eligible codes and a particular weight-preserving additive bijection.",
+      "scope_and_credit": "Mahmoud explicitly distinguishes the obstruction for a particular isometry in Theorem Five dot Three, part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the two codes coincide, the identity gives a monomial equivalence and the pair cannot satisfy this predicate.",
+      "clause": "monomially-inequivalent-pair",
+      "conclusion": "The negated image equality rules out all code-to-code monomial transformations independently of the witness bijection.",
+      "definitions": "Monomial equivalence means that the image of the entire first code under the transformation is the second code.",
+      "dependencies": "A monomial transformation preserves support size and permutes the coordinates that support weight-one words.",
+      "hypotheses": "Both codes remain full support and self-orthogonal with the same fixed dimension, and a weight-preserving additive bijection must exist.",
+      "nonvacuity": "The rank-three pair of length five, padded by isotropic lines, remains inequivalent because the weight-one coordinates characterize the padding set.",
+      "quantifiers": "At a fixed dimension and length the predicate chooses eligible codes and a weight-preserving additive bijection, then excludes every monomial transformation of the pair.",
+      "scope_and_credit": "This is the inequivalent-pair condition of part two of Mahmoud’s Theorem Five dot Three and the second minimum in item four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is explicitly excluded. The dimension-three values in the paper refer to the preceding case of the question.",
+      "clause": "least-positive-lengths",
+      "conclusion": "The two chosen lengths are attained minima for the stated witness predicates.",
+      "definitions": "IsLeast supplies membership in the specified set and a lower bound against every member of that set.",
+      "dependencies": "The leastness convention uses the natural-number order and the two witness predicates defined in the same target.",
+      "hypotheses": "Both sets require positive length and keep the stabilizer dimension fixed while the codes and isometry may depend on length.",
+      "nonvacuity": "For each dimension at least four, padding the dimension-three inequivalent pair makes both sets nonempty, and the naturals are well ordered.",
+      "quantifiers": "For each admissible dimension two lengths are chosen, with leastness checked over all lengths separately for each predicate.",
+      "scope_and_credit": "Item four asks separately for numerical values and persistence of the gap. The latter compares the attained least lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at a single admissible dimension would defeat the strict inequality. The paper’s dimension-three case motivates the question.",
+      "clause": "strict-gap-at-every-dimension",
+      "conclusion": "The comparison asks if the first minimum is strictly less than the second in every admissible dimension.",
+      "definitions": "The first number minimizes nonextendable isometries and the second minimizes monomially inequivalent isometric pairs.",
+      "dependencies": "The implication, the two leastness conditions and the strict natural-number order are all explicit in the frozen target.",
+      "hypotheses": "Both minima are taken at the same dimension, with their own eligibility conditions and positive length domains.",
+      "nonvacuity": "Padding gives existence of both minima, so the universal proposition asks for a genuine comparison of attained lengths.",
+      "quantifiers": "The implication is quantified over every natural stabilizer dimension and includes every integer at least four.",
+      "scope_and_credit": "Mahmoud poses the gap question in item four of the Open Problems section on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45f55c71443f829dd75a89dfaf03fc799c66faed62c39523947f9e67af1d854b",
+  "repository": "lean4human/L4H-20261211-223432-CC56-FullSupportStabilizerMinimumLengthGap",
+  "reviewer_operation": "site-review-lrHA4M_B5J0AccioX3CgmmRyC_2Yj1HTTzDjMyskZM8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final conjunct of Mahmoud’s item four asks whether the gap persists for every stabilizer dimension of at least four. The frozen English statement and Chinese translation both specify the nonextendable-isometry and inequivalent-pair witness classes, take their least positive lengths, and pose the strict comparison in that order. The Lean statement incorporates every eligibility condition and the same length and dimension quantifiers. The first conjunct in the source asks for the numerical lengths and remains separately identified by its source coordinates. The paper’s dimension-three results supply background and the basis for checking the nonemptiness of both minimum sets.",
+  "source_digest": "e972e06a6055bc3b7fd3d85b138f54ab1516e6e4a833b1713ec63c6416cae636",
+  "target_id": "proposition"
+}
